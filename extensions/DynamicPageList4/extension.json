@@ -1,0 +1,79 @@
+{
+	"name": "DynamicPageList4",
+	"version": "4.0.0",
+	"author": [
+		"Universal Omega",
+		"..."
+	],
+	"url": "https://www.mediawiki.org/wiki/Extension:DynamicPageList4",
+	"descriptionmsg": "dpl-desc",
+	"license-name": "GPL-3.0-or-later",
+	"type": "parserhook",
+	"requires": {
+		"MediaWiki": ">= 1.43.0"
+	},
+	"MessagesDirs": {
+		"DynamicPageList4": [
+			"i18n"
+		]
+	},
+	"ExtensionMessagesFiles": {
+		"DynamicPageList4Magic": "DynamicPageList4Magic.php"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\DynamicPageList4\\": "includes/",
+		"MediaWiki\\Extension\\DynamicPageList4\\Maintenance\\": "maintenance/"
+	},
+	"TestAutoloadNamespaces": {
+		"MediaWiki\\Extension\\DynamicPageList4\\Tests\\": "tests/phpunit/"
+	},
+	"Hooks": {
+		"LoadExtensionSchemaUpdates": {
+			"handler": "Installer"
+		},
+		"ParserFirstCallInit": {
+			"handler": "Main"
+		}
+	},
+	"HookHandlers": {
+		"Installer": {
+			"class": "MediaWiki\\Extension\\DynamicPageList4\\HookHandlers\\Installer"
+		},
+		"Main": {
+			"class": "MediaWiki\\Extension\\DynamicPageList4\\HookHandlers\\Main"
+		}
+	},
+	"config": {
+		"DplSettings": {
+			"value": {
+				"allowedNamespaces": [],
+				"allowUnlimitedCategories": false,
+				"allowUnlimitedResults": false,
+				"alwaysCacheResults": false,
+				"categoryStyleListCutoff": 6,
+				"functionalRichness": 3,
+				"maxCategoryCount": 8,
+				"maxQueryTime": 10000,
+				"maxResultCount": 500,
+				"minCategoryCount": 0,
+				"overrideParameterDefaults": [],
+				"queryCacheTime": 0,
+				"recursivePreprocess": true,
+				"recursiveTagParse": false,
+				"runFromProtectedPagesOnly": false
+			}
+		}
+	},
+	"TrackingCategories": [
+		"dpl-tracking-category",
+		"dpl-tag-tracking-category",
+		"dpl-intersection-tracking-category",
+		"dpl-parserfunc-tracking-category",
+		"dplnum-parserfunc-tracking-category",
+		"dplvar-parserfunc-tracking-category",
+		"dplreplace-parserfunc-tracking-category",
+		"dplchapter-parserfunc-tracking-category",
+		"dplmatrix-parserfunc-tracking-category"
+	],
+	"manifest_version": 2
+}

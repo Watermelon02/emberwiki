@@ -1,0 +1,26 @@
+# MediaWiki uploads
+images/
+cache/
+
+# Composer dependencies
+vendor/
+
+# thumbnails
+thumb/
+
+# logs
+*.log
+
+# database
+*.sql
+*.sqlite
+
+# env
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
